@@ -2,7 +2,7 @@
   hosts: master1
   become: yes
   vars:
-    cluster_cidr: "192.168.0.0/16"
+    cluster_cidr: "10.244.0.0/16"
     user: ubuntu
     control_plane_endpoint: "k8s-ha-nlb-d5650ab5bd7df6ac.elb.us-east-1.amazonaws.com:6443"
 
@@ -53,6 +53,8 @@
       command: kubectl apply -f https://docs.projectcalico.org/manifests/calico.yaml
       environment:
         KUBECONFIG: /home/{{ user }}/.kube/config
+
+
 
 
 

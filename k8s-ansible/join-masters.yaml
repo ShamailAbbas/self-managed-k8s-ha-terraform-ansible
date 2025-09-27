@@ -1,14 +1,15 @@
 - name: Join Other Master Nodes to Control Plane
   hosts: masters:!master1
-  # become: yes
+  become: yes
   vars:
     user: ubuntu
 
   tasks:
     - name: Generate join command with cert key
       delegate_to: master1
-      command: >
-        kubeadm token create --print-join-command --certificate-key $(kubeadm init phase upload-certs --upload-certs | tail -n1)
+      shell: |
+        CERT_KEY=$(kubeadm init phase upload-certs --upload-certs | tail -n1)
+        kubeadm token create --print-join-command --certificate-key $CERT_KEY
       register: join_cmd
       run_once: true
 
@@ -17,7 +18,7 @@
         var: join_cmd.stdout
 
     - name: Join node to control-plane
-      command: "{{ join_cmd.stdout }} --apiserver-advertise-address={{ ansible_default_ipv4.address }}"
+      command: "{{ join_cmd.stdout }}"
       args:
         creates: /etc/kubernetes/kubelet.conf
 
@@ -44,5 +45,6 @@
       changed_when: false
       environment:
         KUBECONFIG: /home/{{ user }}/.kube/config
+
     - debug:
         var: nodes.stdout_lines
