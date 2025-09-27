@@ -134,7 +134,7 @@ resource "aws_instance" "masters" {
   key_name                    = aws_key_pair.k8s_key.key_name
   associate_public_ip_address = true
 
-  tags = { Name = "k8s-master-${count.index}" }
+  tags = { Name = "k8s-master-${count.index + 1}" }
 }
 
 resource "aws_instance" "workers" {
@@ -146,6 +146,6 @@ resource "aws_instance" "workers" {
   key_name                    = aws_key_pair.k8s_key.key_name
   associate_public_ip_address = true
 
-  tags = { Name = "k8s-worker-${count.index}" }
+  tags = { Name = "k8s-worker-${count.index + 1}" }
 }
 
