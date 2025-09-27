@@ -1,10 +1,9 @@
 - name: Initialize Kubernetes Master(s)
-  hosts: master1
+  hosts: masters
   become: yes
   vars:
-    cluster_cidr: "192.168.0.0/16"
+    cluster_cidr: "10.244.0.0/16"
     user: ubuntu
-    control_plane_endpoint: "k8s-ha-alb-90f4230469700b0b.elb.us-east-1.amazonaws.com:6443"
 
   tasks:
     - name: Initialize Kubernetes control-plane
@@ -12,7 +11,7 @@
         kubeadm init
         --pod-network-cidr={{ cluster_cidr }}
         --apiserver-advertise-address={{ ansible_default_ipv4.address }}
-        --control-plane-endpoint={{ control_plane_endpoint }}
+        --control-plane-endpoint={{ ansible_default_ipv4.address }}
         --upload-certs
       args:
         creates: /etc/kubernetes/admin.conf
