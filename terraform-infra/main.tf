@@ -125,7 +125,8 @@ resource "aws_security_group" "k8s_sg" {
 # -----------------------
 # EC2 Instances
 # -----------------------
-resource "aws_instance" "master" {
+resource "aws_instance" "masters" {
+  count                       = var.master_count
   ami                         = var.ami_id
   instance_type               = var.instance_type
   subnet_id                   = aws_subnet.public_subnet_a.id
@@ -133,7 +134,7 @@ resource "aws_instance" "master" {
   key_name                    = aws_key_pair.k8s_key.key_name
   associate_public_ip_address = true
 
-  tags = { Name = "k8s-master" }
+  tags = { Name = "k8s-master-${count.index}" }
 }
 
 resource "aws_instance" "workers" {

@@ -16,6 +16,9 @@ variable "my_ip" {
   default     = "0.0.0.0/0" # replace with your real IP for security
 }
 
+variable "master_count" {
+  default = 2
+}
 variable "worker_count" {
   default = 2
 }
