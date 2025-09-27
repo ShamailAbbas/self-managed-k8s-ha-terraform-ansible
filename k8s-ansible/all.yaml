@@ -1,5 +1,5 @@
 - name: Prepare all nodes for Kubernetes
-  hosts: masters
+  hosts: all
   become: yes
   tasks:
     - name: Disable swap immediately
