@@ -70,6 +70,8 @@ ansible-playbook -i inventory.ini all.yaml
 
 ## 5. Initailize the cluster
 
+make sure the `control_plane_endpoint` variable in `init-cluster.yml` file points to the nlb dns and nlb dns has tcp port 6443 open.
+
 ```bash
 
 ansible-playbook -i inventory.ini init-cluster.yml
