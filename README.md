@@ -10,8 +10,6 @@ This guide explains how to configure a self-managed Kubernetes cluster using kub
 - terraform installed
 - ansible installed
 
-## This terraform does not create the NLB using terraform so please make sure you create that manually and update the ansible playbook. Rest of the ifra is created by these terraform code.
-
 ---
 
 ## 1. cd into terraform-infra folder

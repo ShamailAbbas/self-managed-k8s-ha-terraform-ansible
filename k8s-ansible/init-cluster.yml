@@ -4,7 +4,7 @@
   vars:
     cluster_cidr: "10.244.0.0/16"
     user: ubuntu
-    control_plane_endpoint: "k8s-ha-nlb-d5650ab5bd7df6ac.elb.us-east-1.amazonaws.com:6443"
+    control_plane_endpoint: "k8s-master-nlb-b6e1d67f14d5b5c8.elb.us-east-1.amazonaws.com:6443"
 
   tasks:
     - name: Initialize Kubernetes control-plane

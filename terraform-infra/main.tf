@@ -149,3 +149,60 @@ resource "aws_instance" "workers" {
   tags = { Name = "k8s-worker-${count.index + 1}" }
 }
 
+
+# -----------------------
+# Network Load Balancer (for K8s masters)
+# -----------------------
+resource "aws_lb" "k8s_master_nlb" {
+  name                             = "k8s-master-nlb"
+  internal                         = false
+  load_balancer_type               = "network"
+  subnets                          = [aws_subnet.public_subnet_a.id, aws_subnet.public_subnet_b.id]
+  enable_cross_zone_load_balancing = true
+
+  tags = {
+    Name = "k8s-master-nlb"
+  }
+}
+
+# Target Group for API server (port 6443)
+resource "aws_lb_target_group" "k8s_master_tg" {
+  name        = "k8s-master-tg"
+  port        = 6443
+  protocol    = "TCP"
+  vpc_id      = aws_vpc.k8s_vpc.id
+  target_type = "instance"
+  health_check {
+    port                = "6443"
+    protocol            = "TCP"
+    healthy_threshold   = 3
+    unhealthy_threshold = 3
+    interval            = 10
+  }
+
+  tags = {
+    Name = "k8s-master-tg"
+  }
+}
+
+# Register all master nodes with the target group
+resource "aws_lb_target_group_attachment" "k8s_master_attach" {
+  count            = length(aws_instance.masters)
+  target_group_arn = aws_lb_target_group.k8s_master_tg.arn
+  target_id        = aws_instance.masters[count.index].id
+  port             = 6443
+}
+
+# Listener for API Server
+resource "aws_lb_listener" "k8s_master_listener" {
+  load_balancer_arn = aws_lb.k8s_master_nlb.arn
+  port              = 6443
+  protocol          = "TCP"
+
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.k8s_master_tg.arn
+  }
+}
+
+

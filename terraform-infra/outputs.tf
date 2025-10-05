@@ -9,3 +9,7 @@ output "worker_public_ips" {
 output "ssh_key_file" {
   value = local_file.private_key.filename
 }
+output "nlb_dns_name" {
+  value       = aws_lb.k8s_master_nlb.dns_name
+  description = "NLB DNS name to use as the Kubernetes API endpoint"
+}
